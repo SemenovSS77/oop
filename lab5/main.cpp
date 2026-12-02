@@ -64,5 +64,44 @@ int main() {
     cout << "--- Статический счетчик ---" << endl;
     cout << "Решение систем LinearSystem<double, 3>: " << LinearSystem<double, 3>::getTotalSystemsSolved() << endl;
 
+    cout << "--- Общий шаблон: LinearSystem<double, 2> ---" << endl;
+    double a2[2][2] = {{2.0, 1.0} {1.0, 3.0}};
+    double b2[2] = {5.0, 10.0};
+    LinearSystem<double, 2> sys2(a2, b2);
+
+    printSystem(sys2, "Система 2x2");
+
+    double x2[2];
+    if (solve(sys2, x2)) {
+        cout << " x1 = " << x2[0] << ", x2 = " << x2[1] << endl;
+    }
+
+    cout << "Решено систем LinearSystem<double, 2>: " << LinearSystem<double, 2>::getTotalSystemsSolved()  << endl << endl;
+    
+    cout << "--- Вырожденная система 3x3 ---" << endl;
+    double aBad[3][3] = {{1.0, 2.0, 3.0}, {2.0, 4.0, 6.0}, {1.0, 1.0, 1.0}};
+    double bBad[3] = {1.0, 2.0, 3.0};
+    LinearSystem<double, 3> bad(aBad, bBad);
+
+    printSystem(bad, "Вырожденная система");
+
+    double xBad[3];
+    if (!solve(bad, xBad)) {
+        cout << "Ожидаемо: система не имеет единственного решения" << endl;
+    }
+    
+    cout << "Счетчик double, 3 после вырожденной системы:" << LinearSystem<double, 3>::getTotalSystemsSolved() << endl << endl;
+
+    cout << "--- Ограничения типов ---" << endl;
+    cout << "LinearSystem<int, 3> не компилируется: static_assert is_floating_point" << endl;
+
+    // operator>> работает не только с ifstream, но и с клавиатурой:
+    // LinearSystem<double, 3> fromKeyboard;
+    // cin >> fromKeyboard;
+    //cout << fromKeyBoard;
+
+    cout << endl;
+    cout << "=== Завершите программы ===" << endl;
+
     return 0;
 }

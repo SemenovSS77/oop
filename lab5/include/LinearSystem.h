@@ -17,7 +17,23 @@ template <typename T, size_t N>
 bool solve(const LinearSystem<T, N>& sys, T (&x)[N]);
 
 template <typename T, size_t N>
-void scaleEquation(LinearSystem<T, N>& sys, size_t eqIndex, T factor);
+void scaleEquation(LinearSystem<T, N>& sys, size_t eqIndex, T factor) {
+    if (eqIndex >= N) {
+        cerr << "Ошибка. Индекс уравнения " << eqIndex << " вне диапазона [0, " << N - 1 << "]" << endl;
+        return;
+    }
+    if (factor == T(0)) {
+        cerr << "Ошибка. Коэффициент не может быть равен 0" << endl;
+        return;
+    }
+
+    for (size_t j = 0; j < N; j++) {
+        sys.A[eqIndex][j] *= factor;
+    }
+    sys.b[eqIndex] *= factor;
+
+    cout << "Уравнение " << eqIndex + 1 << " умножено на " << factor << endl;
+}
 
 template <typename T, size_t N>
 class LinearSystem {

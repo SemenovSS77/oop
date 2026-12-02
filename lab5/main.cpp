@@ -37,6 +37,15 @@ int main() {
     }
     cout << endl;
 
+    cout << "--- Дружественная функция scaleEquation ---" << endl;
+    printSystem(systems[0], "Система 1 до умножения");
+    scaleEquation(systems[0], 0, 2.0);
+    printSystem(systems[0], "Система 1 после умножения уравнения 1 на 2");
+
+    scaleEquation(systems[0], 5, 2.0);
+    scaleEquation(systems[0], 0, 0.0);
+    cout << endl;
+
     cout << "--- Решение систем ---" << endl;
     for (int i = 0; i < SYSTEM_COUNT; i++) {
         double x[3];

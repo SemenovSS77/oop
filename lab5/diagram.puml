@@ -1,0 +1,63 @@
+@startuml lab5
+
+    class "LinearSystem<T, N>" as LinearSystem {
+        - A: T[N][N]
+        - b: T[N]
+        - {static} totalSystemsSolved: int
+        --
+        + LinearSystem()
+        + LinearSystem(a: T[N][N], rhs: T[N])
+        + getA(i: size_t, j: size_t): T
+        + getB(i: size_t): T
+        + {static} getTotalSystemsSolved(): int
+        + {static} registerSolved(): void
+    }
+
+    class "LinearSystem<double, 3>" as LinearSystem3 {
+        - A: double[3][3]
+        - b: double[3]
+        - {static} totalSystemsSolved: int
+        - {static} det3(m: double[3][3]): double
+        --
+        + LinearSystem()
+        + LinearSystem(a: double[3][3], rhs: double[3])
+        + getA(i: size_t, j: size_t): double
+        + getB(i: size_t): double
+        + solveCramer(x: double[3]): bool
+        + {static} getTotalSystemsSolved(): int
+        + {static} registerSolved(): void
+    }
+
+    LinearSystem3 ..|> LinearSystem : полная специализация
+
+    note right of LinearSystem
+        **Основной шаблон**
+        template &lt;typename T, size_t N&gt;
+        static_assert: только floating point
+        N — нетиповой параметр
+        friend scaleEquation&lt;T, N&gt;
+    end note
+
+    note right of LinearSystem3
+        **Полная специализация**
+        Метод Крамера для 3x3,
+        развёрнутая формула det3
+    end note
+
+    note bottom of LinearSystem
+        **Глобальные функции:**
+        template solve&lt;T, N&gt; — метод Гаусса
+        template&lt;&gt; solve&lt;double, 3&gt; — Крамер
+        template printSystem&lt;T, N&gt;
+        template scaleEquation&lt;T, N&gt; — friend
+        operator&lt;&lt; и operator&gt;&gt; для потоков
+    end note
+
+    legend right
+        **Обозначения:**
+        ..|> полная специализация
+        {static} статический член/метод
+        - private поле
+    end legend
+
+@enduml

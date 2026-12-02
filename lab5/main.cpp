@@ -65,7 +65,7 @@ int main() {
     cout << "Решение систем LinearSystem<double, 3>: " << LinearSystem<double, 3>::getTotalSystemsSolved() << endl;
 
     cout << "--- Общий шаблон: LinearSystem<double, 2> ---" << endl;
-    double a2[2][2] = {{2.0, 1.0} {1.0, 3.0}};
+    double a2[2][2] = {{2.0, 1.0}, {1.0, 3.0}};
     double b2[2] = {5.0, 10.0};
     LinearSystem<double, 2> sys2(a2, b2);
 

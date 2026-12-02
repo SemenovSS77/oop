@@ -85,6 +85,30 @@ void LinearSystem<T, N>::registerSolved() {
     totalSystemsSolved++;
 }
 
+template <>
+class LinearSystem<double, 3> {
+private:
+    double A[3][3];
+    double b[3];
+    static int totalSystemsSolved;
+
+    static double det3(const double (&m)[3][3]);
+
+public:
+    LinearSystem();
+    LinearSystem(const double (&a)[3][3], const double (&rhs)[3]);
+
+    double getA(size_t i, size_t j) const;
+    double getB(size_t i) const;
+
+    bool solveCramer(double (&x)[3]) const;
+
+    static int getTotalSystemsSolved();
+    static void registerSolved();
+
+    friend void scaleEquation<double, 3>(LinearSystem<double, 3>&, size_t, double);
+};
+
 template <typename T, size_t N>
 bool solve(const LinearSystem<T, N>& sys, T (&x)[N]) {
     T m[N][N];

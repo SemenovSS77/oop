@@ -1,0 +1,39 @@
+#include <iostream>
+#include <fstream>
+#include <clocale>
+#include <string>
+#include "include/LinearSystem.h"
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, ".UTF-8");
+
+    cout << "=== Шаблонные функции и классы ===" << endl << endl;
+
+    const int SYSTEM_COUNT = 10;
+    LinearSystem<double, 3> systems[SYSTEM_COUNT];
+
+    ifstream file("data.txt");
+    if (!file.is_open()) {
+        cerr << "Ошибка. Не удалось открыть data.txt" << endl;
+        return 1;
+    }
+
+    cout << "--- Чтение 10 систем из файла ---" << endl;
+    for (int i = 0; i < SYSTEM_COUNT; i++) {
+        if (!(file >> systems[i])) {
+            cerr << "Ошибка чтения системы №" << i + 1 << endl;
+            return 1;
+        }
+    }
+    file.close();
+    cout << "Прочитано систем: " << SYSTEM_COUNT << endl << endl;
+
+    cout << "--- Вывод систем (operator<< и printSystem) ---" << endl;
+    for (int i = 0; i < SYSTEM_COUNT; i++) {
+        printSystem(systems[i], "Система " + to_string(i + 1));
+    }
+
+    return 0;
+}

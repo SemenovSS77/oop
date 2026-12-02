@@ -83,4 +83,44 @@ void LinearSystem<T, N>::registerSolved() {
     totalSystemsSolved++;
 }
 
+template <typename T, size_t N>
+ostream& operator<<(ostream& os, const LinearSystem<T, N>& sys) {
+    for (size_t i = 0; i < N; i++) {
+        os << "[";
+        for (size_t j = 0; j < N; j++) {
+            os << setw(8) << sys.getA(i, j);
+        }
+        os << " |" << setw(8) << sys.getB(i) << " ]" << endl;
+    }
+    return os;
+}
+
+template <typename T, size_t N>
+istream& operator>>(istream& is, LinearSystem<T, N>& sys) {
+    T a[N][N];
+    T rhs[N];
+
+    for (size_t i = 0; i < N; i++) {
+        for (size_t j = 0; j < N; j++) {
+            if (!(is >> a[i][j])) {
+                return is;
+            }
+        }
+    }
+    for (size_t i = 0; i < N; i++) {
+        if (!(is >> rhs[i])) {
+            return is;
+        }
+    }
+
+    sys = LinearSystem<T, N>(a, rhs);
+    return is;
+}
+
+template <typename T, size_t N>
+void printSystem(const LinearSystem<T, N>& sys, const string& title = "СЛАУ") {
+    cout << "--- " << title << " (" << N << "x" << N << ") ---" << endl;
+    cout << sys;
+}
+
 #endif

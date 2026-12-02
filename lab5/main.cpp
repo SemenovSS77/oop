@@ -28,12 +28,32 @@ int main() {
         }
     }
     file.close();
+
     cout << "Прочитано систем: " << SYSTEM_COUNT << endl << endl;
 
     cout << "--- Вывод систем (operator<< и printSystem) ---" << endl;
     for (int i = 0; i < SYSTEM_COUNT; i++) {
         printSystem(systems[i], "Система " + to_string(i + 1));
     }
+    cout << endl;
+
+    cout << "--- Решение систем ---" << endl;
+    for (int i = 0; i < SYSTEM_COUNT; i++) {
+        double x[3];
+
+        cout << "Система " << i + 1 << ":" << endl;
+
+        if (solve(systems[i], x)) {
+            cout << " x1 = " << x[0] << ", x2 = " << x[1] << ", x3 = " << x[2] << endl; 
+        }
+        else {
+            cout << " Решение не найдено" << endl;
+        }
+    }
+    cout << endl;
+
+    cout << "--- Статический счетчик ---" << endl;
+    cout << "Решение систем LinearSystem<double, 3>: " << LinearSystem<double, 3>::getTotalSystemsSolved() << endl;
 
     return 0;
 }

@@ -14,12 +14,14 @@ template <typename T, size_t N>
 class LinearSystem;
 
 template <typename T, size_t N>
-void scaleEquation(LinearSyste<T, N>& sys, syze_t eqIndex, T factor);
+bool solve(const LinearSystem<T, N>& sys, T (&x)[N]);
+
+template <typename T, size_t N>
+void scaleEquation(LinearSystem<T, N>& sys, size_t eqIndex, T factor);
 
 template <typename T, size_t N>
 class LinearSystem {
-    statis_assert(is_floating_point_v<T>,
-        "Для LinearSystem разрешены только типы с плавающей запятой");
+    static_assert(is_floating_point_v<T>, "Для LinearSystem разрешены только типы с плавающей запятой");
     static_assert(N > 0, "N должно быть положительным");
 
 private:
@@ -82,6 +84,67 @@ template <typename T, size_t N>
 void LinearSystem<T, N>::registerSolved() {
     totalSystemsSolved++;
 }
+
+template <typename T, size_t N>
+bool solve(const LinearSystem<T, N>& sys, T (&x)[N]) {
+    T m[N][N];
+    T rhs[N];
+
+    for (size_t i = 0; i < N; i++) {
+        rhs[i] = sys.getB(i);
+        for (size_t j = 0; j < N; j++) {
+            m[i][j] = sys.getA(i, j);
+        }
+    }
+
+    cout << "[Шаблон] Решение системы " << N << "x" << N << " методом Гаусса" << endl;
+
+    const T eps = T(1e-9);
+    for (size_t k = 0; k < N; k++) {
+        size_t pivot = k;
+        for (size_t i = k + 1; i < N; i++) {
+            if (abs(m[i][k]) > abs(m[pivot][k])) {
+                pivot = i;
+            }
+        }
+
+        if (abs(m[pivot][k]) < eps) {
+            cerr << "Ошибка. Система вырождена или близка к вырожденной" << endl;
+            return false;
+        }
+
+        if (pivot != k) {
+            for (size_t j = 0; j = N; j++) {
+                T temp = m[k][j];
+                m[k][j] = m[pivot][j];
+                m[pivot][j] = temp;
+            }
+            T temp = rhs[k];
+            rhs[k] = rhs[pivot];
+            rhs[pivot] = temp;
+        }
+
+        for (size_t i = k + 1; i < N; i++) {
+            T factor = m[i][k] / m[k][k];
+            for (size_t j = k; j < N; j++) {
+                m[i][j] -= factor * m[k][j];
+            }
+            rhs[i] -= factor * rhs[k];
+        }
+    }
+
+    for (int i = int(N) - 1; i >= 0; i--) {
+        T sum = rhs[i];
+        for (size_t j = size_t(i) + 1; j < N; j++) {
+            sum -= m[i][j] * x[j];
+        }
+        x[i] = sum / m[i][i];
+    }
+
+    LinearSystem<T, N>::registerSolved();
+    return true;
+}
+
 
 template <typename T, size_t N>
 ostream& operator<<(ostream& os, const LinearSystem<T, N>& sys) {

@@ -109,6 +109,9 @@ public:
     friend void scaleEquation<double, 3>(LinearSystem<double, 3>&, size_t, double);
 };
 
+template <>
+bool solve<double, 3>(const LinearSystem<double, 3>& sys, double (&x)[3]);
+
 template <typename T, size_t N>
 bool solve(const LinearSystem<T, N>& sys, T (&x)[N]) {
     T m[N][N];

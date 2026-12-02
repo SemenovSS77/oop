@@ -59,3 +59,15 @@ bool LinearSystem<double, 3>::solveCramer(double (&x)[3]) const {
 
     return true;
 }
+
+template <>
+bool solve<double, 3>(const LinearSystem<double, 3>& sys, double (&x)[3]) {
+    cout << "[Специализация] Решение системы 3x3 методом Крамера" << endl;
+
+    bool ok = sys.solveCramer(x);
+    if (ok) {
+        LinearSystem<double, 3>::registerSolved();
+    }
+
+    return ok;
+}

@@ -236,8 +236,7 @@ bool solve<double, 3>(const LinearSystem<double, 3>& sys, double (&x)[3]);
 template <typename T, size_t N>
 void scaleEquation(LinearSystem<T, N>& sys, size_t eqIndex, T factor) {
     if (eqIndex >= N) {
-        cerr << "Ошибка. Индекс уравнения " << eqIndex
-             << " вне диапазона [0, " << N - 1 << "]" << endl;
+        cerr << "Ошибка. Индекс уравнения " << eqIndex << " вне диапазона [0, " << N - 1 << "]" << endl;
         return;
     }
     if (factor == T(0)) {
@@ -276,8 +275,7 @@ bool solve(const LinearSystem<T, N>& sys, T (&x)[N]) {
         }
     }
 
-    cout << "[Шаблон] Решение системы " << N << "x" << N
-         << " методом Гаусса" << endl;
+    cout << "[Шаблон] Решение системы " << N << "x" << N << " методом Гаусса" << endl;
 
     const T eps = T(1e-9);
     for (size_t k = 0; k < N; k++) {

@@ -119,7 +119,7 @@ int main() {
 
     cout << "--- Ограничение типов ---" << endl;
     // LinearSystem<int, 3> invalid; // ошибка компиляции: static_assert
-    cout << "LinearSystem<int, 3> не компилируется: static_assert is_floating_point" << endl;
+    cout << "LinearSystem<int, 3> не компилируется: т.к. есть static_assert is_floating_point" << endl;
 
     // operator>> работает не только с ifstream, но и с клавиатурой:
     // LinearSystem<double, 3> fromKeyboard;
